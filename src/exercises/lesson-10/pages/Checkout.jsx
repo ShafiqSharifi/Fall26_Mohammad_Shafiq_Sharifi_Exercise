@@ -1,20 +1,39 @@
-import { useNavigate } from 'react-router-dom';
+
+import { useNavigate } from "react-router";
 
 export default function Checkout() {
-  const navigate = null;
+  const navigate = useNavigate();
 
-  function handleGoHome() {}
+  function handleGoHome() {
+    navigate("/lessons/lesson-10");
+  }
 
-  function handleBack() {}
+  function handleBack() {
+    navigate(-1);
+  }
 
   return (
     <section>
       <h2>Checkout</h2>
-      <p>This page exists to practice useNavigate().</p>
 
-      <div style={{ display: 'flex', gap: 10 }}>
-        <button onClick={handleGoHome}>Go Home (navigate)</button>
-        <button onClick={handleBack}>Back (navigate -1)</button>
+      <p>
+        This page exists to practice useNavigate().
+      </p>
+
+      <div style={{ display: "flex", gap: 10 }}>
+        <button
+          type="button"
+          onClick={handleGoHome}
+        >
+          Go Home (navigate)
+        </button>
+
+        <button
+          type="button"
+          onClick={handleBack}
+        >
+          Back (navigate -1)
+        </button>
       </div>
     </section>
   );
